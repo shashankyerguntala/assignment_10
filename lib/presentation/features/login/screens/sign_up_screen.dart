@@ -2,6 +2,7 @@ import 'package:assignment_10/presentation/features/login/providers/login_notifi
 import 'package:assignment_10/presentation/features/login/providers/login_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
@@ -22,6 +23,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final loginNotifier = ref.read(loginNotifierProvider.notifier);
 
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),

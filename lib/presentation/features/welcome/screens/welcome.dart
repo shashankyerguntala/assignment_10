@@ -1,10 +1,11 @@
 import 'package:assignment_10/core/constants/constants.dart';
-import 'package:assignment_10/presentation/features/home/screens/home_screen.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-class FirstWelcome extends StatelessWidget {
-  const FirstWelcome({super.key});
+class Welcome extends StatelessWidget {
+  const Welcome({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +101,7 @@ class FirstWelcome extends StatelessWidget {
                 ),
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => HomeScreen()),
-                    );
+                    context.go('/Home');
                   },
                   child: Text(
                     "GET STARTED",

@@ -1,9 +1,9 @@
 import 'package:assignment_10/presentation/features/login/providers/login_notifier.dart';
 import 'package:assignment_10/presentation/features/login/providers/login_states.dart';
-import 'package:assignment_10/presentation/features/login/screens/sign_up_screen.dart';
-import 'package:assignment_10/presentation/features/welcome/screens/first_welcome.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class SignInScreen extends ConsumerWidget {
   const SignInScreen({super.key});
@@ -21,10 +21,7 @@ class SignInScreen extends ConsumerWidget {
           context,
         ).showSnackBar(SnackBar(content: Text(next.error)));
       } else if (next is LoginSuccess) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => FirstWelcome()),
-        );
+        context.go('/Welcome');
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text("Login Successful")));
@@ -184,12 +181,7 @@ class SignInScreen extends ConsumerWidget {
                   const Text("DON'T HAVE AN ACCOUNT? "),
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SignUpScreen(),
-                        ),
-                      );
+                      context.push('/SignUp');
                     },
                     child: const Text(
                       "SIGN UP",
