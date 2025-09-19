@@ -23,8 +23,12 @@ class LoginRepoImpl implements LoginRepository {
   }
 
   @override
-  Future<UserCredential> signupWithEmail(String email, String password) {
-    return remoteDataSources.signUpWithEmail(email, password);
+  Future<UserCredential> signupWithEmail(
+    String email,
+    String password,
+    String name,
+  ) {
+    return remoteDataSources.signUpWithEmail(email, password, name);
   }
 }
 

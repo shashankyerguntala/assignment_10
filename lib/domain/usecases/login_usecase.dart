@@ -11,8 +11,12 @@ class LoginUsecase {
     return loginRepository.signInWithEmail(email, password);
   }
 
-  Future<UserCredential> signUpWithEmail(String email, String password) {
-    return loginRepository.signupWithEmail(email, password);
+  Future<UserCredential> signUpWithEmail(
+    String email,
+    String password,
+    String name,
+  ) {
+    return loginRepository.signupWithEmail(email, password, name);
   }
 
   Future<User?> signInWithGoogle() {

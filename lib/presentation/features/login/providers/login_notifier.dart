@@ -20,10 +20,19 @@ class LoginNotifier extends StateNotifier<LoginState> {
     }
   }
 
-  Future<void> signUpWithEmail(String email, String password) async {
+  Future<void> signUpWithEmail(
+    String name,
+    String email,
+    String password,
+  ) async {
     state = LoginLoading();
     try {
-      final credential = await loginUsecase.signUpWithEmail(email, password);
+      final credential = await loginUsecase.signUpWithEmail(
+        email,
+        password,
+        name,
+      );
+
       state = LoginSuccess(credential.user!);
     } on FirebaseAuthException catch (e) {
       state = LoginFailure(e.message ?? "Signup failed");

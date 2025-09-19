@@ -16,11 +16,17 @@ class RemoteDataSources {
     );
   }
 
-  Future<UserCredential> signUpWithEmail(String email, String password) {
-    return auth.createUserWithEmailAndPassword(
+  Future<UserCredential> signUpWithEmail(
+    String email,
+    String password,
+    String name,
+  ) async {
+    final userCredential = await auth.createUserWithEmailAndPassword(
       email: email.trim(),
       password: password.trim(),
     );
+    await saveUserToFirestore(userCredential.user!, name: name);
+    return userCredential;
   }
 
   Future<User?> signInWithGoogle({
@@ -28,19 +34,12 @@ class RemoteDataSources {
     String? serverClientId,
   }) async {
     try {
-      await googleSignIn.initialize(
-        clientId: clientId,
-        serverClientId: serverClientId,
-      );
+      await googleSignIn.initialize();
 
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
-
-      if (googleAuth.idToken == null) {
-        return null;
-      }
 
       final credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,

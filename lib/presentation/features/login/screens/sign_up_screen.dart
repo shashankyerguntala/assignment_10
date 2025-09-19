@@ -1,17 +1,26 @@
+import 'package:assignment_10/presentation/features/login/providers/login_notifier.dart';
+import 'package:assignment_10/presentation/features/login/providers/login_states.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class SignUpScreen extends StatefulWidget {
+class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
 
   @override
-  State<SignUpScreen> createState() => _SignUpScreenState();
+  ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
-  bool _agree = false;
+class _SignUpScreenState extends ConsumerState<SignUpScreen> {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  bool agreePolicy = false;
 
   @override
   Widget build(BuildContext context) {
+    final loginState = ref.watch(loginNotifierProvider);
+    final loginNotifier = ref.read(loginNotifierProvider.notifier);
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -19,90 +28,116 @@ class _SignUpScreenState extends State<SignUpScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 16),
+              const SizedBox(height: 100),
 
               const Text(
                 "Create your account",
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xff3F414E),
+                ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 40),
 
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3B5998),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    backgroundColor: const Color(0xff7583CA),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(38),
                     ),
                   ),
-                  icon: const Icon(Icons.facebook, color: Colors.white),
-                  label: const Text(
-                    "CONTINUE WITH FACEBOOK",
-                    style: TextStyle(color: Colors.white),
-                  ),
+                  onPressed: () {},
+                  icon: const Icon(Icons.facebook),
+                  label: const Text("CONTINUE WITH FACEBOOK"),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
 
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(38),
                     ),
+                    side: const BorderSide(color: Colors.grey, width: 1),
                   ),
+                  onPressed: () {
+                    loginNotifier.signInWithGoogle();
+                  },
                   icon: const Icon(Icons.g_mobiledata, color: Colors.red),
                   label: const Text("CONTINUE WITH GOOGLE"),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 32),
 
-              Row(
-                children: const [
-                  Expanded(child: Divider()),
+              const Row(
+                children: [
+                  Expanded(child: Divider(thickness: 1)),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8),
-                    child: Text("OR LOG IN WITH EMAIL"),
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      "OR SIGN UP WITH EMAIL",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: Color(0x66000000),
+                      ),
+                    ),
                   ),
-                  Expanded(child: Divider()),
+                  Expanded(child: Divider(thickness: 1)),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
 
               TextField(
+                controller: nameController,
                 decoration: InputDecoration(
-                  labelText: "Name",
+                  hintText: "Full name",
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(38),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
                   ),
                 ),
               ),
               const SizedBox(height: 16),
 
               TextField(
+                controller: emailController,
                 decoration: InputDecoration(
-                  labelText: "Email address",
+                  hintText: "Email address",
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(38),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
                   ),
                 ),
               ),
               const SizedBox(height: 16),
 
               TextField(
-                obscureText: true,
+                controller: passwordController,
                 decoration: InputDecoration(
-                  labelText: "Password",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  hintText: "Password",
                   suffixIcon: const Icon(Icons.visibility_off),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(38),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -110,32 +145,71 @@ class _SignUpScreenState extends State<SignUpScreen> {
               Row(
                 children: [
                   Checkbox(
-                    value: _agree,
+                    value: agreePolicy,
                     onChanged: (val) {
-                      setState(() => _agree = val ?? false);
+                      setState(() {
+                        agreePolicy = val ?? false;
+                      });
                     },
                   ),
                   const Expanded(
-                    child: Text(
-                      "I have read the Privacy Policy",
-                      style: TextStyle(fontSize: 14),
+                    child: Text.rich(
+                      TextSpan(
+                        text: "I have read the ",
+                        children: [
+                          TextSpan(
+                            text: "Privacy Policy",
+                            style: TextStyle(
+                              color: Color(0xff7583CA),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
 
+              if (loginState is LoginLoading) ...[
+                const CircularProgressIndicator(),
+              ] else if (loginState is LoginFailure) ...[
+                Text(
+                  loginState.error,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ] else if (loginState is LoginSuccess) ...[
+                Text(
+                  "Welcome ${loginState.user.email}",
+                  style: const TextStyle(color: Colors.green),
+                ),
+              ],
+
+              const SizedBox(height: 20),
+
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: _agree ? () {} : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepPurple,
+                    backgroundColor: const Color(0xff7583CA),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(38),
                     ),
                   ),
+                  onPressed: () {
+                    final name = nameController.text.trim();
+                    final email = emailController.text.trim();
+                    final password = passwordController.text.trim();
+
+                    if (name.isNotEmpty &&
+                        email.isNotEmpty &&
+                        password.isNotEmpty) {
+                      loginNotifier.signUpWithEmail(name, email, password);
+                      Navigator.pop(context);
+                    }
+                  },
                   child: const Text(
                     "GET STARTED",
                     style: TextStyle(fontSize: 16, color: Colors.white),
